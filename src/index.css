@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #ff003c;
+  --color-primary-glow: rgba(255, 0, 60, 0.5);
+  --color-bg-dark: #050505;
+  --color-card-dark: #0f0f0f;
+  --color-neon-red: #ff003c;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-dark text-white font-sans antialiased overflow-x-hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.neon-shadow {
+  box-shadow: 0 0 15px var(--color-primary-glow);
+}
+
+.neon-text {
+  text-shadow: 0 0 10px var(--color-primary-glow);
+}
+
+.neon-border {
+  border: 1px solid rgba(255, 0, 60, 0.2);
+}
+
+.glass-morphism {
+  background: rgba(15, 15, 15, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+.brand-gradient {
+  background: linear-gradient(135deg, #ff003c 0%, #990024 100%);
+}
+
+.red-gradient {
+  background: linear-gradient(135deg, #ff003c 0%, #990024 100%);
+}
+
+/* Custom Scrollbar for subtle look */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 0, 60, 0.2);
+  border-radius: 10px;
+}

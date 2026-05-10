@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and balance information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "cpf": { "type": "string", "description": "Brazilian Tax ID" },
+        "phoneNumber": { "type": "string" },
+        "balance": { "type": "number", "description": "Current balance in BRL" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "balance", "createdAt"]
+    },
+    "Bet": {
+      "title": "Bet",
+      "description": "A bet placed by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "gameId": { "type": "string" },
+        "odds": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "won", "lost"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "amount", "gameId", "odds", "status", "createdAt"]
+    },
+    "Game": {
+      "title": "Game",
+      "description": "Metadata for available games.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "image": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["title", "category", "active"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/bets/{betId}": {
+      "schema": "Bet",
+      "description": "Individual bets"
+    },
+    "/games/{gameId}": {
+      "schema": "Game",
+      "description": "Game catalog"
+    }
+  }
+}
